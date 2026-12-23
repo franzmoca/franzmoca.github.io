@@ -110,7 +110,13 @@ const skills = {
           I also use coding agents a lot, both there and in smaller projects like this website and
           <a href="/projects/opencode-tools">my OpenCode tools</a>. They work best for me when the task is
           clearly specified and the result can be checked, with tests, measurements, or a careful review.
-          At work I built an internal pipeline that helps with pull request reviews.
+        </p>
+        <p>
+          At work I created and maintain an agent that reviews merge requests. It runs in CI every time one is
+          updated, reads the changes, the commits and the discussion, checks the code, and leaves a comment with
+          the problems it found, ordered by severity. People still make the final decision. On one project, the share of merge
+          requests that get a review, human or AI, went from 32% to 78% in a year, and the first one usually arrives in
+          about 15 minutes.
         </p>
       </div>
     </div>
