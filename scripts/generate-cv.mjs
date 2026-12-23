@@ -112,7 +112,7 @@ await mkdir(outputDir, { recursive: true });
 await page.pdf({
   path: outputPath,
   format: 'A4',
-  scale: 0.8,
+  scale: 0.82,
   printBackground: true,
   margin: { top: '10mm', right: '15mm', bottom: '10mm', left: '15mm' },
   displayHeaderFooter: false,
