@@ -3,19 +3,18 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Download from '../components/icons/Download.astro';
 
 const skills = {
-  'Languages': ['Java', 'Go', 'Python', 'TypeScript', 'JavaScript', 'Solidity', 'PyTeal'],
-  'Backend': ['Spring Boot', 'Hibernate', 'Node.js', 'Go', 'Python', 'Keycloak', 'Serverless Framework'],
-  'Frontend & Mobile': ['Vue.js', 'React', 'Next.js', 'React Native', 'Kotlin Multiplatform', 'Quasar', 'Vuetify', 'Ionic'],
-  'Blockchain': ['Ethereum / EVM', 'Algorand', 'Hyperledger Fabric', 'Hyperledger Besu', 'R3 Corda', 'Polygon', 'Gnosis Safe', 'Fireblocks'],
-  'Infrastructure': ['Kubernetes', 'AWS (ECS, EKS, Lambda)', 'Oracle Cloud', 'Azure', 'Terraform', 'CloudFormation', 'Jenkins', 'GitLab CI', 'GitHub Actions', 'Ansible', 'Docker'],
-  'Data': ['PostgreSQL', 'MongoDB'],
-  'LLM inference': ['C++', 'HIP / ROCm', 'GGUF & quantization', 'Speculative decoding'],
+  'Languages': ['Java', 'Go', 'Python', 'TypeScript', 'Solidity'],
+  'Backend & data': ['Spring Boot', 'Node.js', 'PostgreSQL', 'MongoDB'],
+  'Frontend & mobile': ['Vue.js', 'React', 'Next.js', 'React Native', 'Kotlin Multiplatform'],
+  'Cloud & delivery': ['AWS', 'Oracle Cloud', 'Azure', 'Kubernetes', 'Terraform', 'Docker', 'GitLab CI'],
+  'AI': ['Coding agents', 'Agents in CI', 'LLM inference', 'Quantization'],
+  'Blockchain': ['Ethereum / EVM', 'Algorand', 'Hyperledger', 'R3 Corda'],
 };
 ---
 
 <BaseLayout
   title="About"
-  description="About Francesco Moca, full-stack developer and IT consultant based in Milan, Italy."
+  description="About Francesco Moca, full-stack developer based in Milan, Italy."
 >
   <div class="max-w-3xl mx-auto px-6 py-16">
     <header class="mb-12">
@@ -28,44 +27,39 @@ const skills = {
 
     <div class="flex flex-col gap-6 text-base leading-relaxed" style="color: var(--color-text-muted)">
       <p>
-        I’m Francesco, a full-stack developer and IT consultant at
-        <strong style="color: var(--color-text)">Blockchain Reply</strong>. Over the past six
-        years, I have helped deliver enterprise software, much of it blockchain-based, for
-        clients in finance, energy, insurance, supply chain, and payments. Depending on the
-        project phase, my role may include hands-on development, technical analysis, solution design,
-        client workshops, team coordination, or architecture support.
+        I’m Francesco, a full-stack developer based in Milan. I work at
+        <strong style="color: var(--color-text)">Blockchain Reply</strong>, where over the past six
+        years I have built software for clients in finance, energy, insurance, supply chain, and
+        payments.
       </p>
       <p>
-        Day to day, that can mean a Spring Boot backend, a Vue or React frontend, smart contracts
-        in Solidity or PyTeal, or the Kubernetes and Terraform setup underneath them — I’m
-        comfortable owning a feature from the database to the contract to the deploy. The full
-        list of platforms and tools is further down the page.
-      </p>
-      <p>
-        I’m particularly interested in the operational side of software: keeping systems
-        maintainable while accounting for compliance requirements, production constraints, and the
-        needs of different teams. In consulting, the code is rarely the hard part — making it
-        survive handovers, audits, and shifting requirements is.
-      </p>
-      <p>
-        Before joining Reply, I completed a master’s thesis on Ethereum state channels and built a
-        mix of freelance blockchain and mobile projects.
-        These days I spend much of my spare time on open source LLM inference.
+        Along the way I have done a bit of everything: pre-sales, architecture, backend, frontend,
+        smart contracts, and cloud.
       </p>
     </div>
 
-    <div class="grid gap-4 sm:grid-cols-3 mt-12">
-      <div class="rounded-xl p-5 card">
-        <p class="text-xs font-mono uppercase tracking-wider mb-2" style="color: var(--color-text-muted)">Experience</p>
-        <p class="text-sm leading-relaxed" style="color: var(--color-text)">6+ years delivering enterprise software in regulated and technically complex environments.</p>
-      </div>
-      <div class="rounded-xl p-5 card">
-        <p class="text-xs font-mono uppercase tracking-wider mb-2" style="color: var(--color-text-muted)">Scope</p>
-        <p class="text-sm leading-relaxed" style="color: var(--color-text)">Backend, frontend, smart contracts, DevOps, and the coordination between teams and clients.</p>
-      </div>
-      <div class="rounded-xl p-5 card">
-        <p class="text-xs font-mono uppercase tracking-wider mb-2" style="color: var(--color-text-muted)">Approach</p>
-        <p class="text-sm leading-relaxed" style="color: var(--color-text)">Practical systems, clear interfaces, and delivery processes that stay maintainable under pressure.</p>
+    <!-- AI -->
+    <div class="mt-12">
+      <h2 class="text-lg font-semibold mb-3" style="color: var(--color-text)">AI agents and LLM inference</h2>
+      <div class="flex flex-col gap-5 text-base leading-relaxed" style="color: var(--color-text-muted)">
+        <p>
+          At work I created and maintain an agent that reviews merge requests. It runs in CI every time one is
+          updated, reads the changes, the commits and the discussion, checks the code, and leaves a comment with
+          the problems it found, ordered by severity. People still make the final decision. On one project, the share of merge
+          requests that get a review, human or AI, went from 32% to 78% in a year, and the first one usually arrives in
+          about 15 minutes.
+        </p>
+        <p>
+          In my spare time I contribute to an open source engine, started and led by others, for running LLMs
+          on AMD hardware. I mostly work on adding new models and on running the ones that are larger than the
+          available memory. There is more on the
+          <a href="/projects/llm-inference-strix-halo">project page</a>.
+        </p>
+        <p>
+          I also use coding agents a lot, both there and in smaller projects like this website and
+          <a href="/projects/opencode-tools">my OpenCode tools</a>. They work best for me when the task is
+          clearly specified and the result can be checked, with tests, measurements, or a careful review.
+        </p>
       </div>
     </div>
 
@@ -73,7 +67,7 @@ const skills = {
     <div class="mt-12">
       <h2 class="text-lg font-semibold mb-3" style="color: var(--color-text)">Selected technologies</h2>
       <p class="text-sm mb-6" style="color: var(--color-text-muted)">
-        This is not an exhaustive list, but it covers the platforms and tools I have used most often in recent years.
+        The ones I have used most in recent years.
       </p>
       <div class="flex flex-col gap-5">
         {Object.entries(skills).map(([category, items]) => (
@@ -91,27 +85,6 @@ const skills = {
             </div>
           </div>
         ))}
-      </div>
-    </div>
-
-    <div class="mt-12 pt-10" style="border-top: 1px solid var(--color-border)">
-      <h2 class="text-lg font-semibold mb-3" style="color: var(--color-text)">LLM inference and coding agents</h2>
-      <div class="flex flex-col gap-5 text-base leading-relaxed" style="color: var(--color-text-muted)">
-        <p>
-          Since October 2026 I have been contributing to
-          <a href="https://github.com/gufo-org/gufo" target="_blank" rel="noopener noreferrer">Gufo</a>,
-          an open source engine for running LLMs on AMD Ryzen AI machines. I started
-          after buying a Strix Halo PC. I now maintain five extensions that add models to it,
-          and some of that work, such as running models larger than the available memory, has become part
-          of the engine. There is more on the
-          <a href="/projects/llm-inference-strix-halo">project page</a>.
-        </p>
-        <p>
-          I also use coding agents a lot, both there and in smaller projects like this website and
-          <a href="/projects/opencode-tools">my OpenCode tools</a>. They work best for me when the task is
-          clearly specified and the result can be checked, with tests, measurements, or a careful review.
-          At work I built an internal pipeline that helps with pull request reviews.
-        </p>
       </div>
     </div>
 
