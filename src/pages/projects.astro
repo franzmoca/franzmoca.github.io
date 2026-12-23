@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getCollection } from 'astro:content';
+import { earlierProjects } from '../data/earlierProjects';
 
 const allProjects = await getCollection('projects');
 const sortedProjects = allProjects.sort(
@@ -11,14 +12,14 @@ const sortedProjects = allProjects.sort(
 
 <BaseLayout
   title="Projects"
-  description="Selected projects across blockchain systems, machine learning experiments, mobile apps, and developer tooling."
+  description="Selected projects: LLM inference, developer tools, blockchain applications, and freelance work."
 >
   <div class="max-w-5xl mx-auto px-6 py-16">
     <header class="mb-12">
       <h1 class="text-3xl font-semibold mb-3" style="color: var(--color-text)">Projects</h1>
       <p class="text-base max-w-xl" style="color: var(--color-text-muted)">
-        Selected work from the last few years: production-facing blockchain builds, university research,
-        machine-learning experiments, and older mobile and web projects.
+        Open source work, side projects, and freelance work. My consulting work is covered in the
+        <a href="/cv">CV</a>.
       </p>
     </header>
 
@@ -29,11 +30,42 @@ const sortedProjects = allProjects.sort(
           title={project.data.title}
           description={project.data.description}
           date={project.data.date}
+          period={project.data.period}
           tags={project.data.tags}
           links={project.data.links}
           featured={project.data.featured}
         />
       ))}
     </div>
+
+    <section class="mt-16">
+      <h2 class="text-xl font-semibold mb-2" style="color: var(--color-text)">Earlier work</h2>
+      <p class="text-sm mb-6" style="color: var(--color-text-muted)">University and hobby projects.</p>
+      <ul>
+        {earlierProjects.map(({ title, year, description, links }) => (
+          <li class="py-4 flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-6" style="border-top: 1px solid var(--color-border)">
+            <span class="text-xs font-mono shrink-0" style="color: var(--color-text-muted)">{year}</span>
+            <div class="flex-1">
+              <h3 class="text-base font-semibold" style="color: var(--color-text)">{title}</h3>
+              <p class="text-sm leading-relaxed" style="color: var(--color-text-muted)">{description}</p>
+            </div>
+            {links.length > 0 && (
+              <div class="flex flex-wrap gap-4 shrink-0">
+                {links.map(({ label, url }) => (
+                  <a
+                    href={url}
+                    target={url.startsWith('http') ? '_blank' : undefined}
+                    rel={url.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    class="text-xs font-medium transition-colors link-muted"
+                  >
+                    {label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </BaseLayout>

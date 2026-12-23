@@ -1,5 +1,4 @@
 ---
-import { getProjectMedia } from '../data/projectMedia';
 import ArrowOut from './icons/ArrowOut.astro';
 
 interface Link {
@@ -12,35 +11,18 @@ interface Props {
   title: string;
   description: string;
   date: Date;
+  period?: string;
   tags?: string[];
   links?: Link[];
   featured?: boolean;
 }
 
-const { slug, title, description, date, tags = [], links = [] } = Astro.props;
+const { slug, title, description, date, period, tags = [], links = [] } = Astro.props;
 
-const year = date.getFullYear();
-const media = getProjectMedia(slug);
+const year = period ?? date.getFullYear();
 ---
 
 <article class="rounded-xl p-5 flex flex-col gap-3 card surface-card">
-  {media && (
-    <a
-      href={`/projects/${slug}`}
-      class="block overflow-hidden rounded-lg mb-1"
-      style="border: 1px solid var(--color-border); background: var(--color-bg-card)"
-    >
-      <img
-        src={media.image.src}
-        width={media.image.width}
-        height={media.image.height}
-        alt={media.alt}
-        class="w-full h-auto aspect-[16/9] object-cover"
-        loading="lazy"
-      />
-    </a>
-  )}
-
   <div class="flex items-start justify-between gap-2">
     <h3 class="font-semibold text-base leading-snug" style="color: var(--color-text)">
       <a href={`/projects/${slug}`} class="text-inherit transition-colors hover:text-accent-strong">

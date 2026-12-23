@@ -33,6 +33,12 @@
   margin: 0 0 1.25rem 1.5rem;
   color: var(--color-text);
 }
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
 .prose li {
   margin-bottom: 0.4rem;
   line-height: 1.7;

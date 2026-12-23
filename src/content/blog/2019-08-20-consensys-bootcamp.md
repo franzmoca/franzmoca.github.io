@@ -19,7 +19,7 @@ The best part of the bootcamp was that it forced a shift in mental model. Writin
 
 ## Final project
 
-My final project was [dSignThis!](/projects/dsignthis): a petition dApp built around wallet-based identity, on-chain petition logic, and IPFS-backed content. It was a small proof of concept, but it forced me to connect contract design, frontend integration, and storage tradeoffs in one workflow.
+My final project was [dSignThis!](https://github.com/franzmoca/ConsensysBootcamp-FinalProject): a petition dApp built around wallet-based identity, on-chain petition logic, and IPFS-backed content. It was a small proof of concept, but it forced me to connect contract design, frontend integration, and storage tradeoffs in one workflow.
 
 ## Certificate
 

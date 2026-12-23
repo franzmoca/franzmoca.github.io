@@ -19,6 +19,8 @@ const projects = defineCollection({
     date: z.coerce.date(),
     description: z.string(),
     tags: z.array(z.string()).default([]),
+    // Shown instead of the date, for work that spans several years
+    period: z.string().optional(),
     featured: z.boolean().default(false),
     links: z
       .array(z.object({ label: z.string(), url: z.string() }))

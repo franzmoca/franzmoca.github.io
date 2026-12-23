@@ -53,6 +53,7 @@ date: 2026-01-01
 description: "One-liner for the project card."
 tags: ["TypeScript", "React"]
 featured: true          # show on home page
+period: "2016–2022"     # optional, shown instead of the date
 links:
   - label: "GitHub"
     url: "https://github.com/..."

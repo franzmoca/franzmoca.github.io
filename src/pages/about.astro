@@ -9,6 +9,7 @@ const skills = {
   'Blockchain': ['Ethereum / EVM', 'Algorand', 'Hyperledger Fabric', 'Hyperledger Besu', 'R3 Corda', 'Polygon', 'Gnosis Safe', 'Fireblocks'],
   'Infrastructure': ['Kubernetes', 'AWS (ECS, EKS, Lambda)', 'Oracle Cloud', 'Azure', 'Terraform', 'CloudFormation', 'Jenkins', 'GitLab CI', 'GitHub Actions', 'Ansible', 'Docker'],
   'Data': ['PostgreSQL', 'MongoDB'],
+  'LLM inference': ['C++', 'HIP / ROCm', 'GGUF & quantization', 'Speculative decoding'],
 };
 ---
 
@@ -20,8 +21,8 @@ const skills = {
     <header class="mb-12">
       <h1 class="text-3xl font-semibold mb-3" style="color: var(--color-text)">About</h1>
       <p class="text-base max-w-xl" style="color: var(--color-text-muted)">
-        I work on full-stack software, blockchain systems, and the practical challenges of delivering
-        enterprise projects.
+        I work on full-stack software and enterprise projects, and on open source LLM inference in my
+        spare time.
       </p>
     </header>
 
@@ -49,7 +50,7 @@ const skills = {
       <p>
         Before joining Reply, I completed a master’s thesis on Ethereum state channels and built a
         mix of freelance blockchain and mobile projects.
-        More recently, I have been experimenting with LLMs, coding agents, and developer tooling.
+        These days I spend much of my spare time on open source LLM inference.
       </p>
     </div>
 
@@ -94,41 +95,23 @@ const skills = {
     </div>
 
     <div class="mt-12 pt-10" style="border-top: 1px solid var(--color-border)">
-      <h2 class="text-lg font-semibold mb-3" style="color: var(--color-text)">LLMs, coding agents, and automation</h2>
+      <h2 class="text-lg font-semibold mb-3" style="color: var(--color-text)">LLM inference and coding agents</h2>
       <div class="flex flex-col gap-5 text-base leading-relaxed" style="color: var(--color-text-muted)">
         <p>
-          I’m interested in LLMs as tools inside the delivery process: how tasks are framed, how
-          review is handled, and how to make the output usable by a real team.
+          Since October 2026 I have been contributing to
+          <a href="https://github.com/gufo-org/gufo" target="_blank" rel="noopener noreferrer">Gufo</a>,
+          an open source engine for running LLMs on AMD Ryzen AI machines. I started
+          after buying a Strix Halo PC. I now maintain five extensions that add models to it,
+          and some of that work, such as running models larger than the available memory, has become part
+          of the engine. There is more on the
+          <a href="/projects/llm-inference-strix-halo">project page</a>.
         </p>
         <p>
-          I have explored that through small projects and experiments: an app that turned article
-          collections into AI-generated podcast episodes, this website redesign done with coding agents,
-          and small tooling such as <strong style="color: var(--color-text)">opencode-lombok</strong>.
-          That has pushed me toward coding agents, spec-driven work, and reusable automations: prompts,
-          scripts, and project-specific setup that save time without hiding ownership or lowering the
-          review bar.
+          I also use coding agents a lot, both there and in smaller projects like this website and
+          <a href="/projects/opencode-tools">my OpenCode tools</a>. They work best for me when the task is
+          clearly specified and the result can be checked, with tests, measurements, or a careful review.
+          At work I built an internal pipeline that helps with pull request reviews.
         </p>
-      </div>
-
-      <div class="grid gap-4 sm:grid-cols-3 mt-6">
-        <div class="rounded-xl p-5 card">
-          <h3 class="text-sm font-semibold mb-2" style="color: var(--color-text)">Coding agents</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--color-text-muted)">
-            Good for repo navigation, quick implementation spikes, repetitive edits, and documentation passes when review stays clear.
-          </p>
-        </div>
-        <div class="rounded-xl p-5 card">
-          <h3 class="text-sm font-semibold mb-2" style="color: var(--color-text)">Spec-driven work</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--color-text-muted)">
-            Turning requirements, constraints, and acceptance criteria into something precise before implementation starts.
-          </p>
-        </div>
-        <div class="rounded-xl p-5 card">
-          <h3 class="text-sm font-semibold mb-2" style="color: var(--color-text)">Skills &amp; automations</h3>
-          <p class="text-sm leading-relaxed" style="color: var(--color-text-muted)">
-            Building reusable prompts, scripts, and project setup so useful patterns do not have to be rebuilt every time.
-          </p>
-        </div>
       </div>
     </div>
 
